@@ -14,6 +14,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const FIRST_FIXED = {
   22: [22, 22, 2],
   24: [24, 13, 1],
+  // Node 26.0.0 bundles npm 11.12.1, which depends on glob ^13.0.6.
+  26: [26, 0, 0],
 };
 
 // Every active (uncommented) `node-version:` value in a YAML file.
@@ -45,7 +47,7 @@ test("checker reads only active node-version keys", () => {
 });
 
 test("checker rejects unpatched and unverified Node versions", () => {
-  for (const version of ["24", "24.13.1", "24.22.3", "22", "22.22.2"]) {
+  for (const version of ["24", "24.13.1", "24.22.3", "22", "22.22.2", "26.15.0"]) {
     assert.ok(isPatched(version), `${version} should pass`);
   }
   for (const version of ["20", "20.20.2", "22.21.1", "24.8.0", "25.0.0"]) {
